@@ -270,3 +270,21 @@ def test_fill_xc_only_num_trails_from_xc_count():
     assert out.loc['Bethel', 'num_trails'] == 33.0
     assert pd.isna(out.loc['Alpine+XC', 'num_trails'])
     assert out.loc['Has Count', 'num_trails'] == 18.0
+
+
+def test_king_pine_override_corrects_alabama_geocode():
+    """Google resolves "Madison, NH, USA" to Madison, Alabama (New Hope). King Pine's
+    city/state must stay Madison, New Hampshire (data/manual_overrides.csv)."""
+    resorts = pd.DataFrame(
+        [
+            {
+                'name': 'King Pine',
+                'indy_page': 'https://www.indyskipass.com/our-resorts/king-pine',
+                'city': 'New Hope',
+                'state': 'Alabama',
+                'acres': 25.0,
+            }
+        ]
+    )
+    out = prep_resort_data.apply_manual_overrides(resorts).iloc[0]
+    assert (out['city'], out['state']) == ('Madison', 'New Hampshire')

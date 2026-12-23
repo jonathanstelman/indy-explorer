@@ -16,8 +16,8 @@ It also builds a "Needs review" section (#136), again without failing the job:
   pipeline/review_log.py), such as blackout sheet names that no longer match a resort;
 - with --previous, changes against the data from before the run that often mean data
   was silently dropped or misread: a resort removed from the roster, blackout days
-  falling to 0 or moving by BLACKOUT_JUMP_DAYS or more, lost Learn to Turn, or a lost
-  Peak Rankings score.
+  falling to 0 or moving by BLACKOUT_JUMP_DAYS or more, lost Learn to Turn, a lost
+  Peak Rankings score, or a changed state or country (a bad geocode).
 
 Usage:
     poetry run python validate_resorts.py [--previous ../reports/resorts_before.csv]
@@ -46,6 +46,9 @@ _BLACKOUT_COUNTS = [
     ('blackout_count', 'lift-ticket blackout days'),
     ('ltt_blackout_count', 'Learn to Turn blackout days'),
 ]
+# A full re-geocode can move a resort to the wrong state (King Pine: "Madison, NH, USA" ->
+# Alabama, 2026-12). City names shift between geocodes too often to be worth a flag.
+_LOCATION_FIELDS = ['state', 'country']
 
 
 @dataclass
@@ -119,6 +122,11 @@ def compare_with_previous(previous: pd.DataFrame, current: pd.DataFrame) -> list
             flags.append(f'{name}: no longer offers Learn to Turn')
         if pd.notna(old.get('pr_total')) and pd.isna(new.get('pr_total')):
             flags.append(f'{name}: lost its Peak Rankings score')
+        for col in _LOCATION_FIELDS:
+            before, after = old.get(col), new.get(col)
+            if pd.notna(before) and (pd.isna(after) or before != after):
+                shown = '—' if pd.isna(after) else after
+                flags.append(f'{name}: {col} {before} → {shown}')
     return flags
 
 
