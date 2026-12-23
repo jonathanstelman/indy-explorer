@@ -479,3 +479,10 @@ Verification: 291 rows / 291 distinct `resort_id`s / 291 distinct `(name, locati
 **Rationale:** A wrong state breaks the state filter, which is within the override file's scope (errors that break the app). The more general fix (take city/state from reverse-geocoding Indy's point when the geocoded point is more than 100 km away in the same country) would change other resorts and need its own review, so it's deferred. Until #171 merges, `main`'s cached locations still say New Hampshire, so prep reports the override as stale. That's harmless (the correct value stays) and lasts only until the full refresh lands.
 **Follow-up:** Riksgränsen's state spelling changes (Norrbotten County → Norrbottens län) and its city drops, and Obertauern gets city "Salzburg" (really the region); all minor and left as Google returns them. The stale-override message says "Indy now publishes" even for geocoded fields, which is slightly misleading.
 
+
+## 2026-12-23 — Deterministic resort_locations.csv
+**Issue:** #136 (PR #171)
+**Decision:** `generate_resort_locations_csv()` writes rows sorted by `(name, location_name)` and rounds `geo_latitude`/`geo_longitude` to 7 decimals (`GEO_DECIMALS`). The locations are also processed in sorted order. A separate one-time commit normalized the existing file with the incremental writer and a Maps client stubbed to raise: same 314 rows, coordinates equal within 1e-7, no API calls.
+**Rationale:** Locations were deduplicated through a Python set, whose order changes between processes (string hash randomization), so a full re-geocode rewrote every row in a new order. #171's `resort_locations.csv` diff was 557 lines, of which 35 were real (11 dropped rows, 4 city/state changes, 2 cleared country checks, plus float noise such as -97.9181477 vs -97.91814769999999). Incremental runs had mostly hidden this by appending to the existing order. Normalizing in its own commit keeps the one-time reshuffle out of data PRs.
+**Follow-up:** `indy_checked_latitude`/`longitude` (Indy's own values) are left unrounded on purpose.
+
