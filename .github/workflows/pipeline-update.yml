@@ -48,10 +48,13 @@ jobs:
       - name: Install pipeline dependencies
         run: poetry install --no-interaction
 
-      - name: Record pre-run row count
+      # The pre-run copy lets validation flag suspicious changes (#136).
+      - name: Record pre-run row count and data
         run: |
           ROWS_BEFORE=$(($(wc -l < data/resorts.csv) - 1))
           echo "ROWS_BEFORE=$ROWS_BEFORE" >> "$GITHUB_ENV"
+          mkdir -p reports
+          cp data/resorts.csv reports/resorts_before.csv
 
       - name: Run pipeline
         env:
@@ -64,10 +67,12 @@ jobs:
 
       # Hard-fails (aborting before any PR) on structural problems: empty CSV,
       # missing expected columns, or a raised Pydantic ValidationError. Soft-nulled
-      # fields are reported in reports/validation_summary.md for human review.
+      # fields, warnings prep tagged for review (reports/pipeline_review.json), and
+      # suspicious changes against the pre-run data are reported in
+      # reports/validation_summary.md (the PR body) without failing the job.
       - name: Validate pipeline output
         working-directory: backend
-        run: poetry run python validate_resorts.py
+        run: poetry run python validate_resorts.py --previous ../reports/resorts_before.csv
 
       # pipeline_metadata.json's last_run timestamp changes on every run. If it is
       # the only modified file, revert it so the PR step below no-ops — otherwise a
