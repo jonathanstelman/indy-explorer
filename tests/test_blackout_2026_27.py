@@ -314,3 +314,44 @@ def test_weekday_window_does_not_override_named_blackouts(ltt_map):
     assert '2026-12-24' in dates  # Thu, inside the Christmas/New Years BLACKOUT range
     assert '2026-12-10' not in dates  # Thu, outside any named range
 
+
+# ---- "only" in one sentence, dates in another (Jay Peak LTT, 2026-12 update) ----
+
+JAY_PEAK_NOTE = (
+    'Jay Peak can only accommodate LTT passholders aged 14 and up. '
+    'Additional dates; 02/16/27-02/21/2027'
+)
+
+
+def test_only_in_another_sentence_does_not_make_dates_a_window():
+    """The "only" sentence names no days or dates, so the dated sentence is a plain list of
+    additional blackouts, not the only days the pass works."""
+    assert normalize_additional_dates(JAY_PEAK_NOTE) == [
+        '2027-02-16',
+        '2027-02-17',
+        '2027-02-18',
+        '2027-02-19',
+        '2027-02-20',
+        '2027-02-21',
+    ]
+
+
+def test_jay_peak_ltt_partial_uses_additional_dates_only():
+    df = pd.DataFrame(
+        {
+            'Resort': ['Jay Peak, VT'],
+            'Christmas/New Years\n Dec 19 - Jan 3': ['BLACKOUT'],
+            'MLK Weekend\n Jan 16 - 18': ['BLACKOUT'],
+            "President's Weekend\n Feb 13 - 15": ['BLACKOUT'],
+            'Peak Saturdays\n Jan 9 - Mar 6': ['Partial (See Additional)'],
+            'Peak Sundays\n Jan 10 - Mar 7': ['Partial (See Additional)'],
+            'Additional Blackout Dates': [JAY_PEAK_NOTE],
+            'Reservations Required?': ['Yes'],
+        }
+    )
+    entry = parse_ltt_sheet(df)['Jay Peak Resort']
+    dates = set(entry['all_ltt_blackout_dates'])
+    assert {'2026-12-25', '2027-01-17', '2027-02-14', '2027-02-18'} <= dates
+    assert '2027-01-23' not in dates  # a Peak Saturday outside the additional dates
+    assert '2026-12-10' not in dates  # outside every range
+    assert len(dates) == 16 + 3 + 3 + 6

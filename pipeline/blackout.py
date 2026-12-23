@@ -310,6 +310,7 @@ def _season_weekend_dates(season_start: str, season_end: str) -> List[str]:
 # the complement within the assumed season (availability_window_blackouts()), and the text
 # is also kept as a note, since details like "before 3 PM" can't be drawn.
 _AVAILABILITY_WINDOW = re.compile(r'\b(only|available|valid)\b', re.IGNORECASE)
+_SENTENCE_SPLIT = re.compile(r'(?<=[.!?])\s+')
 _WEEKDAY_SCOPED = re.compile(r'^(saturdays?|sundays?)\s+(.+)$', re.IGNORECASE)
 _WEEKEND_WORDS = re.compile(r'weekend|saturday|sunday', re.IGNORECASE)
 _END_AFTER = re.compile(r'blackouts end after\s+(.+?)\s*\.?$', re.IGNORECASE)
@@ -388,16 +389,20 @@ def _availability_window(text) -> Optional[Tuple[set, set]]:
 
     Each part (split on and/&/,/;) contributes allowed dates: its dates, narrowed to any
     weekdays it names, or, with no dates, those weekdays across the assumed season
-    (season_bounds()). Text with "only" but no days or dates ("can only accommodate
-    passholders aged 14+") isn't a window.
+    (season_bounds()). Only sentences containing "only" / "available" / "valid" count: text
+    with "only" but no days or dates in that sentence ("can only accommodate passholders aged
+    14 and up. Additional dates; 02/16/27-02/21/2027") isn't a window.
     """
     if not is_availability_window(text):
         return None
+    window_text = ' '.join(
+        s for s in _SENTENCE_SPLIT.split(str(text)) if _AVAILABILITY_WINDOW.search(s)
+    )
     season = get_all_dates_in_range(*season_bounds())
     allowed: set = set()
     explicit: set = set()
     found = False
-    for part in _PART_SPLIT.split(_substitute_season_bounds(str(text))):
+    for part in _PART_SPLIT.split(_substitute_season_bounds(window_text)):
         dates = _numeric_dates_in(part)
         days = _weekdays_in(part)
         if dates:
@@ -518,8 +523,9 @@ def normalize_additional_dates(
     raw = str(text).strip()
     if not raw:
         return []
-    if is_availability_window(raw):
-        return availability_window_blackouts(raw) or []
+    window_blackouts = availability_window_blackouts(raw)
+    if window_blackouts is not None:
+        return window_blackouts
 
     raw = _fix_comma_year_range_ends(raw)
     month_weekday_dates, raw = _all_months_weekday_dates(_substitute_season_bounds(raw))
