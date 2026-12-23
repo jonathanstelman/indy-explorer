@@ -439,7 +439,7 @@ Verification: 291 rows / 291 distinct `resort_id`s / 291 distinct `(name, locati
 
 
 ## 2026-12-23 — December data refresh; "only" must share a sentence with the window's dates
-**Issue:** none (recurring 26/27 refresh)
+**Issue:** #163 (PR #162)
 **Decision:** Ran the recurring refresh (`scrape_resorts,fetch_blackout_dates,fetch_ltt_dates,geocode,prep`) plus a live reservations re-fetch. Roster 302 → 305: added Crested Butte Nordic, Granite Gorge Mountain Park, Mont Blanc, Mont Gleason; Snowstar removed (gone from Indy's live roster). Lift-ticket resorts with blackouts 41 → 47; LTT resorts 53 → 56. Name maps: blackout "Canaan Valley Resort State Park", "Hunt Hollow", "Showdown"; LTT "Frost Fire" and "Powder Ridge, MN" (→ `Powder Ridge|Kimball, MN, USA`). **Parser fix:** `_availability_window()` only reads sentences containing "only"/"available"/"valid", and `normalize_additional_dates()` falls through to plain date parsing when the text isn't a window (it used to return `[]`).
 **Rationale:** Jay Peak's new LTT note ("…can only accommodate LTT passholders aged 14 and up. Additional dates; 02/16/27-02/21/2027") was read as "only open Feb 16–21", which gave 206 blackout days. Correct count is 28. The fix changed no other resort.
 **Follow-up:** Incremental mode keeps cached per-resort pages, so resort-page stats (vertical, trails) for existing resorts only refresh on `--full`. Sentence splitting is on `.`/`!`/`?` + whitespace, so an abbreviation such as "Mt." between "only" and its dates would hide a window. No current sheet row does this.
