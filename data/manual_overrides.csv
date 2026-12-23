@@ -1,2 +1,4 @@
 source_id,field,indy_value,override_value,reason,source_url,added
 hochzeiger-bergbahnen-pitztal-ag,acres,19136,271,"Indy lists 19,136 acres (~7,700 ha) for a ~40 km piste area; ~70x too large, and was setting the top of the acreage slider. skiinfo lists 110 ha / 271 acres; pitztal.com lists 120 ha.",https://www.skiinfo.de/tirol/hochzeiger/skigebiet,2026-11-15
+king-pine,city,New Hope,Madison,"Geocoded field, not Indy's: Google resolves ""Madison, NH, USA"" to Madison, Alabama (New Hope), which put King Pine in the wrong state for the state filter. King Pine is in Madison (East Madison), New Hampshire.",https://www.kingpine.com/,2026-12-23
+king-pine,state,Alabama,New Hampshire,"Geocoded field, not Indy's: Google resolves ""Madison, NH, USA"" to Madison, Alabama. King Pine is in Madison, New Hampshire.",https://www.kingpine.com/,2026-12-23
