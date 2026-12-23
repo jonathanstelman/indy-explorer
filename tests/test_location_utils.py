@@ -361,3 +361,71 @@ def test_generate_resort_locations_csv_skips_country_check_when_close_or_already
     location_utils.generate_resort_locations_csv(str(resorts_json), str(output_csv))
 
     assert client.reverse_calls == []
+
+
+# ---- Deterministic output (#136: a full run reshuffled every row of the CSV) ----
+
+
+def _names_in_file_order(path):
+    return [line.split(",")[0] for line in path.read_text().splitlines()[1:]]
+
+
+def test_generate_resort_locations_csv_full_writes_rows_sorted(tmp_path, monkeypatch):
+    resorts_json = tmp_path / "resorts_raw.json"
+    output_csv = tmp_path / "resort_locations.csv"
+    _write_resorts_json(
+        resorts_json,
+        [
+            ("Zermatt", "Z, CH"),
+            ("Alta", "A, UT"),
+            ("Powder Ridge", "M, MN"),
+            ("Powder Ridge", "C, CT"),
+        ],
+    )
+    monkeypatch.setattr(location_utils, "gmaps", _CountingGMClient(_GEOCODE_RESPONSE))
+
+    location_utils.generate_resort_locations_csv(str(resorts_json), str(output_csv), full=True)
+
+    df = pd.read_csv(output_csv)
+    assert list(zip(df["name"], df["location_name"])) == [
+        ("Alta", "A, UT"),
+        ("Powder Ridge", "C, CT"),
+        ("Powder Ridge", "M, MN"),
+        ("Zermatt", "Z, CH"),
+    ]
+
+
+def test_generate_resort_locations_csv_incremental_keeps_file_sorted(tmp_path, monkeypatch):
+    resorts_json = tmp_path / "resorts_raw.json"
+    output_csv = tmp_path / "resort_locations.csv"
+    _write_resorts_json(resorts_json, [("Zermatt", "Z, CH"), ("Alta", "A, UT"), ("Mid", "M, ST")])
+    pd.DataFrame(
+        [
+            {"name": "Zermatt", "location_name": "Z, CH", "city": "Z"},
+            {"name": "Alta", "location_name": "A, UT", "city": "A"},
+        ]
+    ).to_csv(output_csv, index=False)
+    monkeypatch.setattr(location_utils, "gmaps", _CountingGMClient(_GEOCODE_RESPONSE))
+
+    location_utils.generate_resort_locations_csv(str(resorts_json), str(output_csv))
+
+    assert _names_in_file_order(output_csv) == ["Alta", "Mid", "Zermatt"]
+
+
+def test_generate_resort_locations_csv_rounds_coordinates_to_7_decimals(tmp_path, monkeypatch):
+    """The same point came back as -97.9181477 one run and -97.91814769999999 the next."""
+    resorts_json = tmp_path / "resorts_raw.json"
+    output_csv = tmp_path / "resort_locations.csv"
+    _write_resorts_json(resorts_json, [("Frost Fire Park", "Walhalla, ND")])
+    response = [
+        {
+            **_GEOCODE_RESPONSE[0],
+            "geometry": {"location": {"lat": 48.92332840000001, "lng": -97.91814769999999}},
+        }
+    ]
+    monkeypatch.setattr(location_utils, "gmaps", _CountingGMClient(response))
+
+    location_utils.generate_resort_locations_csv(str(resorts_json), str(output_csv), full=True)
+
+    row = output_csv.read_text().splitlines()[1]
+    assert "48.9233284," in row and "-97.9181477," in row
