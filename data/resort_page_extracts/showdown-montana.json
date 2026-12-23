@@ -3,9 +3,9 @@
     "slug": "showdown-montana",
     "name": "Showdown Montana",
     "region": "Rockies",
-    "description": "",
+    "description": "Tucked into Montana\u2019s Little Belt Mountains, Showdown Montana is the state\u2019s oldest continuously operating ski area. With 640 acres, 39 trails, and an average of 280 inches of snowfall annually, we offer authentic Montana skiing, welcoming hospitality, and a laid-back atmosphere where the focus is always on having fun.",
     "website": "https://www.showdownmontana.com/",
-    "trails": 40,
+    "trails": 39,
     "trails_xc": null,
     "lifts": 4,
     "acres": 640,
@@ -15,7 +15,7 @@
     "is_dog_friendly": false,
     "has_snowshoeing": false,
     "terrain_parks": true,
-    "night_skiing": true,
+    "night_skiing": false,
     "vertical_base_ft": 6800,
     "vertical_summit_ft": 8200,
     "vertical_elevation_ft": 1400,
@@ -25,6 +25,6 @@
     "difficulty_beginner_xc": null,
     "difficulty_intermediate_xc": null,
     "difficulty_advanced_xc": null,
-    "snowfall_average_in": 170,
-    "snowfall_high_in": 240
+    "snowfall_average_in": 280,
+    "snowfall_high_in": 360
 }
