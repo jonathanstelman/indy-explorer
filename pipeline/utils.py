@@ -107,6 +107,9 @@ def get_country_at(latitude: float, longitude: float) -> Optional[str]:
     return None
 
 
+GEO_DECIMALS = 7
+
+
 def generate_resort_locations_csv(
     resorts_json_path='data/resorts_raw.json',
     output_csv_path='data/resort_locations.csv',
@@ -147,8 +150,8 @@ def generate_resort_locations_csv(
             if coords.get('latitude') is not None and coords.get('longitude') is not None:
                 indy_coords[(name, location_name)] = (coords['latitude'], coords['longitude'])
 
-    # Remove duplicates
-    unique_locations = list({(n, l) for n, l in locations})
+    # Remove duplicates (sorted: a set's order changes from run to run)
+    unique_locations = sorted({(n, l) for n, l in locations})
 
     geo_cols = [
         'geo_latitude',
@@ -249,7 +252,14 @@ def generate_resort_locations_csv(
         if checked:
             logger.info("Country-checked Indy coordinates for %d resorts.", checked)
 
-    # Save to CSV
+    # Save to CSV. Sorted rows and coordinates rounded to Google's 7 decimals keep the
+    # file stable between runs: a full run used to reshuffle every row, and the same
+    # point could be written as -97.9181477 or -97.91814769999999 (#136).
+    for col in ('geo_latitude', 'geo_longitude'):
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors='coerce').round(GEO_DECIMALS)
+    sort_cols = [c for c in ('name', 'location_name') if c in df.columns]
+    df = df.sort_values(sort_cols, kind='mergesort', na_position='last')
     df.to_csv(output_csv_path, index=False)
     logger.info("Wrote %s (%d new, %d total)", output_csv_path, len(new_rows), len(df))
 
