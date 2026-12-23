@@ -26,6 +26,8 @@ from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
+from review_log import review
+
 try:
     from src.utils import (
         convert_date_string_format,
@@ -608,12 +610,15 @@ def match_sheet_entries(resorts_df: pd.DataFrame, sheet_map: Dict[str, Dict], la
             'map it to "name|location_name".',
             label,
             name,
+            extra=review(f'{label} sheet name shared by several resorts (not applied)', name),
         )
     missing = sorted(set(sheet_map) - used - ambiguous)
     if missing:
         logger.warning('%s resorts missing from resorts_df:', label)
         for name in missing:
-            logger.warning('- %s', name)
+            logger.warning(
+                '- %s', name, extra=review(f'{label} sheet name not matched to any resort', name)
+            )
     return entries
 
 

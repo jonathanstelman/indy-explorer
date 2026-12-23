@@ -29,6 +29,8 @@ from peak_rankings import (
     PR_COLUMNS,
 )
 from utils import get_normalized_location, generate_resort_locations_csv
+import review_log
+from review_log import review
 
 
 logger = logging.getLogger(__name__)
@@ -184,11 +186,18 @@ def apply_manual_overrides(
     for _, o in overrides.iterrows():
         mask = slugs == o['source_id']
         if not mask.any():
-            logger.warning('Manual override for unknown resort %r — remove it.', o['source_id'])
+            logger.warning(
+                'Manual override for unknown resort %r — remove it.',
+                o['source_id'],
+                extra=review('Manual override needs attention'),
+            )
             continue
         if o['field'] not in resorts.columns:
             logger.warning(
-                'Manual override for %s names unknown field %r.', o['source_id'], o['field']
+                'Manual override for %s names unknown field %r.',
+                o['source_id'],
+                o['field'],
+                extra=review('Manual override needs attention'),
             )
             continue
         expected = _parse_override_value(o['indy_value'])
@@ -201,6 +210,7 @@ def apply_manual_overrides(
                 o['field'],
                 current,
                 o['indy_value'],
+                extra=review('Manual override needs attention'),
             )
             continue
         resorts.loc[mask, o['field']] = _parse_override_value(o['override_value'])
@@ -233,6 +243,19 @@ def is_alpine(resort):
 
 
 def main(refresh_blackout=False, refresh_ltt=False):
+    """Build data/resorts.csv, and write reports/pipeline_review.json with the warnings a
+    data PR's reviewer must see (see review_log). The review file is written on every run,
+    even when empty, so a stale one is never read."""
+    with review_log.collecting() as review_items:
+        _build_resorts_csv(refresh_blackout=refresh_blackout, refresh_ltt=refresh_ltt)
+    review_log.write_review(review_items)
+    if review_items:
+        logger.warning(
+            '%d warning(s) need review; see %s.', len(review_items), review_log.REVIEW_PATH
+        )
+
+
+def _build_resorts_csv(refresh_blackout=False, refresh_ltt=False):
     logger.info('Loading raw resort data...')
     # Get resort data from main page
     with open('data/resorts_raw.json', 'r', encoding='utf-8') as json_file:
@@ -416,7 +439,10 @@ def main(refresh_blackout=False, refresh_ltt=False):
     logger.debug('Loaded %d blackout rows.', len(blackout_df))
     blackout_map = parse_blackout_sheet(blackout_df)
     if not blackout_map:
-        logger.warning('Blackout map is empty. Check blackout sheet parsing.')
+        logger.warning(
+            'Blackout map is empty. Check blackout sheet parsing.',
+            extra=review('Source sheet parsed as empty'),
+        )
     else:
         logger.debug('Parsed blackout data for %d resorts.', len(blackout_map))
     resorts = merge_blackout_into_resorts(resorts, blackout_map)
@@ -436,7 +462,10 @@ def main(refresh_blackout=False, refresh_ltt=False):
     logger.debug('Loaded %d LTT rows.', len(ltt_df))
     ltt_map = parse_ltt_sheet(ltt_df)
     if not ltt_map:
-        logger.warning('LTT map is empty. Check LTT sheet parsing.')
+        logger.warning(
+            'LTT map is empty. Check LTT sheet parsing.',
+            extra=review('Source sheet parsed as empty'),
+        )
     else:
         logger.debug('Parsed LTT data for %d resorts.', len(ltt_map))
     resorts = merge_ltt_into_resorts(resorts, ltt_map)

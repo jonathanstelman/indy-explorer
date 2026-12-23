@@ -12,6 +12,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from cache_blackout_reservations import fetch_blackout_reservations_html
+from review_log import review
 
 BASE_URL = "https://www.indyskipass.com"
 DEFAULT_CACHE_PATH = "cache/blackout-dates-reservations.html"
@@ -161,7 +162,9 @@ def merge_reservations_into_resorts(resorts_df, reservation_map: Dict[str, Dict[
     if missing_in_resorts:
         logger.warning("Reservation resorts missing from resorts_df:")
         for name in missing_in_resorts:
-            logger.warning("- %s", name)
+            logger.warning(
+                "- %s", name, extra=review("Reservations page name not matched to any resort", name)
+            )
 
     return resorts_df
 
