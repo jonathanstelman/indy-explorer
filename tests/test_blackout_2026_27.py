@@ -241,6 +241,12 @@ def test_notes_merged_as_json_lists(blackout_map, ltt_map):
         ('Greak Peak Mountain Resort, NY', 'ltt', 'Greek Peak Mountain Resort'),  # sheet typo
         ('Black Mountain, NH', 'ltt', 'Black Mountain Ski Area'),
         ('Woodstock Inn & Resort Nordic Center, VT (Nordic)', 'ltt', 'Woodstock Nordic Center'),
+        # Added to the sheets in the 2026-12 update
+        ('Canaan Valley Resort State Park', 'blackout', 'Canaan Valley'),
+        ('Hunt Hollow, NY', 'blackout', 'Hunt Hollow Ski Club'),
+        ('Showdown, MT', 'blackout', 'Showdown Montana'),
+        ('Frost Fire, ND', 'ltt', 'Frost Fire Park'),
+        ('Powder Ridge, MN', 'ltt', 'Powder Ridge|Kimball, MN, USA'),
     ],
 )
 def test_26_27_sheet_names_map_to_roster(raw, name_map, expected):
@@ -307,3 +313,4 @@ def test_weekday_window_does_not_override_named_blackouts(ltt_map):
     dates = ltt_map['Hunt Hollow Ski Club']['all_ltt_blackout_dates']
     assert '2026-12-24' in dates  # Thu, inside the Christmas/New Years BLACKOUT range
     assert '2026-12-10' not in dates  # Thu, outside any named range
+
