@@ -1,13 +1,17 @@
 name: Pipeline data update
 
-# Manual trigger only for now — a weekly cron will be added once the workflow
-# has been exercised a few times (see #77).
+# Runs weekly (Mondays 13:00 UTC: 8am Eastern in winter), and on manual dispatch. Scheduled runs
+# are incremental: `inputs.full` is unset on a schedule, so it never re-geocodes.
+# GitHub can start scheduled runs late, and disables schedules after 60 days without
+# repository activity (#136).
 #
 # Note: cache/ is gitignored, so CI has no HTML cache and incremental mode
 # already re-scrapes every resort page. In CI, "full" additionally re-geocodes
 # all resort locations via the Google Maps API (quota-sensitive) — intended
 # cadence is roughly quarterly.
 on:
+  schedule:
+    - cron: '0 13 * * 1'
   workflow_dispatch:
     inputs:
       full:
