@@ -98,7 +98,8 @@ def get_class_value(page_body, class_name: str) -> str:
 
 def parse_our_resorts_page(page_html: str) -> dict:
     """
-    gets resorts data from 'our-resorts.html'
+    Parses resort data from the 'our resorts' page HTML. Writes no files: saving is
+    parse_and_save_our_resorts()'s job (#151).
     """
 
     soup = BeautifulSoup(page_html, 'html.parser')
@@ -232,9 +233,6 @@ def parse_our_resorts_page(page_html: str) -> dict:
     logger.info('Parsed %d resorts', success_count)
     if failed_count:
         logger.warning('Failed to parse %d resorts', failed_count)
-
-    with open('data/resorts_raw.json', 'w', encoding='utf-8') as json_file:
-        json.dump(resorts, json_file, indent=4)
 
     return resorts
 
@@ -383,14 +381,20 @@ def cache_our_resorts_page(read_mode='live') -> str:
     return get_page_html(OUR_RESORTS_URL, read_mode=read_mode)
 
 
-def parse_and_save_our_resorts(page_html: str, output_path='data/our_resorts_raw.json') -> dict:
+def parse_and_save_our_resorts(
+    page_html: str,
+    output_path='data/our_resorts_raw.json',
+    resorts_json_path='data/resorts_raw.json',
+) -> dict:
     """
-    Parses the 'our resorts' HTML and saves the parsed data to JSON.
+    Parses the 'our resorts' HTML and saves the parsed data to JSON, both to output_path
+    and to resorts_json_path (the copy prep, geocoding and the sheet QA helpers read).
     Returns the parsed resorts dict.
     """
     resorts = parse_our_resorts_page(page_html)
-    with open(output_path, 'w', encoding='utf-8') as json_file:
-        json.dump(resorts, json_file, indent=4)
+    for path in (output_path, resorts_json_path):
+        with open(path, 'w', encoding='utf-8') as json_file:
+            json.dump(resorts, json_file, indent=4)
     return resorts
 
 
