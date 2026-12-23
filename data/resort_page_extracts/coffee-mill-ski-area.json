@@ -15,7 +15,7 @@
     "is_dog_friendly": false,
     "has_snowshoeing": false,
     "terrain_parks": true,
-    "night_skiing": false,
+    "night_skiing": true,
     "vertical_base_ft": 725,
     "vertical_summit_ft": 1150,
     "vertical_elevation_ft": 425,
