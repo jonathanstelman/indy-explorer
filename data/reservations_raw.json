@@ -11,14 +11,9 @@
       "reservation_url": "https://brundage.com/indypassvisitors/"
     },
     {
-      "name": "Cannon Mountain",
-      "reservation_status": "Required",
-      "reservation_url": "https://www.cannonmt.com/indy-pass"
-    },
-    {
       "name": "Catamount Mountain Resort",
       "reservation_status": "Required",
-      "reservation_url": "https://detroitmountain.snowcloud.shop/shop/page/29CBD3FD-703B-C053-22BB-473AA9013184"
+      "reservation_url": "https://catamountski.com/winter/tickets-passes/indy-pass-reservations#reserve"
     },
     {
       "name": "Detroit Mountain",
@@ -48,17 +43,22 @@
     {
       "name": "Plain Valley Ski Trails",
       "reservation_status": "Required",
-      "reservation_url": "https://plainvalleyskitrails.regfox.com/indy-pass-holdersalley-ski-trails"
+      "reservation_url": "https://plainvalleyskitrails.regfox.com/indy-pass-holders"
     },
     {
       "name": "Smugglers' Notch Resort",
       "reservation_status": "Required",
-      "reservation_url": "https://www.indyskipass.com/our-resorts/smugglers-notch-resort"
+      "reservation_url": "https://www.smuggs.com/tickets-passes/indy-pass/"
     },
     {
       "name": "Winter4Kids",
       "reservation_status": "Required",
       "reservation_url": "https://www.indyskipass.com/our-resorts/winter4kids"
+    },
+    {
+      "name": "Cannon Mountain",
+      "reservation_status": "Optional",
+      "reservation_url": "https://www.cannonmt.com/indy-pass"
     },
     {
       "name": "Saddleback Mountain",

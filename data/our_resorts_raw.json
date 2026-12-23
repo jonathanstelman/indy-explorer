@@ -497,7 +497,7 @@
         "is_alpine_xc": false,
         "is_xc_only": false,
         "is_allied": false,
-        "num_trails": 45,
+        "num_trails": 68,
         "num_lifts": 5,
         "is_open_nights": false,
         "has_terrain_parks": false,
@@ -938,8 +938,8 @@
     "317": {
         "name": "Cherry Peak",
         "coordinates": {
-            "latitude": 41.63624,
-            "longitude": 112.01268
+            "latitude": 41.9263,
+            "longitude": -111.7564
         },
         "location_name": "Richmond, UT, USA",
         "vertical": 1265,
@@ -1021,7 +1021,7 @@
         "is_allied": false,
         "num_trails": 14,
         "num_lifts": 3,
-        "is_open_nights": false,
+        "is_open_nights": true,
         "has_terrain_parks": true,
         "href": "/our-resorts/coffee-mill-ski-area"
     },
@@ -1060,6 +1060,24 @@
         "is_open_nights": false,
         "has_terrain_parks": true,
         "href": "/our-resorts/corralco-resort-de-montana"
+    },
+    "576": {
+        "name": "Crested Butte Nordic",
+        "coordinates": {
+            "latitude": 38.8670986,
+            "longitude": -106.9894086
+        },
+        "location_name": "Crested Butte, CO",
+        "vertical": null,
+        "is_nordic": true,
+        "is_alpine_xc": false,
+        "is_xc_only": true,
+        "is_allied": false,
+        "num_trails": 21,
+        "num_lifts": null,
+        "is_open_nights": false,
+        "has_terrain_parks": false,
+        "href": "/our-resorts/crested-butte-nordic"
     },
     "277": {
         "name": "Crosscut Mountain Sports Center",
@@ -1619,6 +1637,24 @@
         "has_terrain_parks": true,
         "href": "/our-resorts/granby-ranch"
     },
+    "577": {
+        "name": "Granite Gorge Mountain Park",
+        "coordinates": {
+            "latitude": 42.97083,
+            "longitude": -72.21222
+        },
+        "location_name": "Roxbury, NH",
+        "vertical": 500,
+        "is_nordic": false,
+        "is_alpine_xc": false,
+        "is_xc_only": false,
+        "is_allied": false,
+        "num_trails": 15,
+        "num_lifts": 4,
+        "is_open_nights": true,
+        "has_terrain_parks": true,
+        "href": "/our-resorts/granite-gorge-mountain-park"
+    },
     "85": {
         "name": "Great Bear Ski Valley",
         "coordinates": {
@@ -1647,9 +1683,9 @@
         "vertical": null,
         "is_nordic": true,
         "is_alpine_xc": false,
-        "is_xc_only": false,
+        "is_xc_only": true,
         "is_allied": false,
-        "num_trails": null,
+        "num_trails": 22,
         "num_lifts": null,
         "is_open_nights": false,
         "has_terrain_parks": false,
@@ -2681,6 +2717,24 @@
         "has_terrain_parks": false,
         "href": "/our-resorts/mohawk-mountain"
     },
+    "571": {
+        "name": "Mont Blanc",
+        "coordinates": {
+            "latitude": 46.1086528,
+            "longitude": -74.4852559
+        },
+        "location_name": "Mont-Blanc, QC",
+        "vertical": 689,
+        "is_nordic": false,
+        "is_alpine_xc": false,
+        "is_xc_only": false,
+        "is_allied": false,
+        "num_trails": 50,
+        "num_lifts": 7,
+        "is_open_nights": true,
+        "has_terrain_parks": true,
+        "href": "/our-resorts/mont-blanc"
+    },
     "439": {
         "name": "Mont Edouard",
         "coordinates": {
@@ -2698,6 +2752,24 @@
         "is_open_nights": false,
         "has_terrain_parks": true,
         "href": "/our-resorts/mont-edouard"
+    },
+    "578": {
+        "name": "Mont Gleason",
+        "coordinates": {
+            "latitude": 45.930856,
+            "longitude": -71.961994
+        },
+        "location_name": "Tingwick, QC",
+        "vertical": 666,
+        "is_nordic": false,
+        "is_alpine_xc": false,
+        "is_xc_only": false,
+        "is_allied": false,
+        "num_trails": 30,
+        "num_lifts": 3,
+        "is_open_nights": true,
+        "has_terrain_parks": true,
+        "href": "/our-resorts/mont-gleason"
     },
     "374": {
         "name": "Mont Rigaud",
@@ -3246,7 +3318,7 @@
             "longitude": -87.8724272
         },
         "location_name": "Norway, MI",
-        "vertical": 500,
+        "vertical": 340,
         "is_nordic": false,
         "is_alpine_xc": false,
         "is_xc_only": false,
@@ -3761,24 +3833,6 @@
         "has_terrain_parks": true,
         "href": "/our-resorts/portes-du-soleil"
     },
-    "513": {
-        "name": "Powder Ridge",
-        "coordinates": {
-            "latitude": 41.501645,
-            "longitude": -72.7390292
-        },
-        "location_name": "Middlefield, Connecticut",
-        "vertical": 550,
-        "is_nordic": false,
-        "is_alpine_xc": false,
-        "is_xc_only": false,
-        "is_allied": false,
-        "num_trails": 17,
-        "num_lifts": 8,
-        "is_open_nights": true,
-        "has_terrain_parks": true,
-        "href": "/our-resorts/powder-ridge-0"
-    },
     "129": {
         "name": "Powder Ridge",
         "coordinates": {
@@ -3796,6 +3850,24 @@
         "is_open_nights": true,
         "has_terrain_parks": true,
         "href": "/our-resorts/powder-ridge"
+    },
+    "513": {
+        "name": "Powder Ridge",
+        "coordinates": {
+            "latitude": 41.501645,
+            "longitude": -72.7390292
+        },
+        "location_name": "Middlefield, Connecticut",
+        "vertical": 550,
+        "is_nordic": false,
+        "is_alpine_xc": false,
+        "is_xc_only": false,
+        "is_allied": false,
+        "num_trails": 17,
+        "num_lifts": 8,
+        "is_open_nights": true,
+        "has_terrain_parks": true,
+        "href": "/our-resorts/powder-ridge-0"
     },
     "333": {
         "name": "Powderhorn",
@@ -4133,9 +4205,9 @@
         "is_alpine_xc": false,
         "is_xc_only": false,
         "is_allied": false,
-        "num_trails": 40,
+        "num_trails": 39,
         "num_lifts": 4,
-        "is_open_nights": true,
+        "is_open_nights": false,
         "has_terrain_parks": true,
         "href": "/our-resorts/showdown-montana"
     },
@@ -4444,24 +4516,6 @@
         "is_open_nights": true,
         "has_terrain_parks": true,
         "href": "/our-resorts/snow-ridge"
-    },
-    "145": {
-        "name": "Snowstar",
-        "coordinates": {
-            "latitude": 41.425203,
-            "longitude": -90.7487552
-        },
-        "location_name": "Andalusia, IL, USA",
-        "vertical": 262,
-        "is_nordic": false,
-        "is_alpine_xc": false,
-        "is_xc_only": false,
-        "is_allied": false,
-        "num_trails": 15,
-        "num_lifts": 6,
-        "is_open_nights": true,
-        "has_terrain_parks": true,
-        "href": "/our-resorts/snowstar"
     },
     "146": {
         "name": "Soldier Mountain",
@@ -5087,7 +5141,7 @@
         "is_alpine_xc": false,
         "is_xc_only": false,
         "is_allied": false,
-        "num_trails": 54,
+        "num_trails": 19,
         "num_lifts": 3,
         "is_open_nights": true,
         "has_terrain_parks": false,

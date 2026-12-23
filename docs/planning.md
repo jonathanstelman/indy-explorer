@@ -6,7 +6,9 @@ Current work-in-progress. Update this file at the start and end of every session
 
 ## Current Branch
 
-None. **Last shipped: `feature/159-ltt-blackout-refresh` (PR #160, merged 2026-11-22)**: Learn to Turn launch refresh. Roster 300 → 302 (ORDA renames with new slugs, plus Mt Van Hoevenberg and Stoke), LTT resorts 49 → 53, and lift-ticket "Partial" cells now use only the Additional dates (12 resorts' counts dropped, e.g. Sundown 18 → 2). Peak Rankings name map now covers the ORDA renames. Backend deployed and verified live (302 resorts, 53 LTT, Sundown 2 blackout days, ORDA Peak Rankings restored). #159 closed, on the Project Board as Done.
+`feature/2026-12-23-resort-data-refresh`: December refresh. Roster 302 → 305 (+Crested Butte Nordic, Granite Gorge, Mont Blanc, Mont Gleason; −Snowstar), five new sheet name mappings, Jay Peak LTT "only" sentence fix (206 → 28 days), live reservations re-fetch (Cannon now Optional). **PR #162** open, CI green. After merge: redeploy backend, verify `/resorts` = 305 and Jay Peak LTT = 28.
+
+**Previously:** **Last shipped: `feature/159-ltt-blackout-refresh` (PR #160, merged 2026-11-22)**: Learn to Turn launch refresh. Roster 300 → 302 (ORDA renames with new slugs, plus Mt Van Hoevenberg and Stoke), LTT resorts 49 → 53, and lift-ticket "Partial" cells now use only the Additional dates (12 resorts' counts dropped, e.g. Sundown 18 → 2). Peak Rankings name map now covers the ORDA renames. Backend deployed and verified live (302 resorts, 53 LTT, Sundown 2 blackout days, ORDA Peak Rankings restored). #159 closed, on the Project Board as Done.
 
 **Previously: `feature/155-2026-27-blackout-dates`** (PR #156, merged 2026-11-15): lift-ticket and Learn to Turn blackout dates switched to 26/27 with a linked "still adding" notice; Indy's notes shown in the resort modal; availability windows drawn over an assumed Nov 1 – May 31 season. Backend deployed and verified live (`/meta` ranges 2026-11-01 → 2027-05-31; Eagle Point closure note; Mt. Holiday 151 LTT weekday blackouts). #155 closed, on the Project Board as Done.
 

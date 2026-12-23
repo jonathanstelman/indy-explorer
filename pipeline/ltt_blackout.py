@@ -86,9 +86,11 @@ LTT_RESORT_NAME_MAP = {
     'Shawnee Mountain': 'Shawnee Mountain Ski Area',
     # 26/27 sheet names (after ", ST" / "(Nordic)" suffixes are stripped)
     'Big Rock': 'Big Rock Mountain',
-    # Two roster resorts are named "Powder Ridge"; this is the Connecticut one.
+    # Two roster resorts are named "Powder Ridge" (Middlefield, CT and Kimball, MN).
     'Powder Ridge, CT': 'Powder Ridge|Middlefield, Connecticut',
+    'Powder Ridge, MN': 'Powder Ridge|Kimball, MN, USA',
     'Black Mountain': 'Black Mountain Ski Area',  # "Black Mountain, NH"
+    'Frost Fire': 'Frost Fire Park',
     'Greak Peak Mountain Resort': 'Greek Peak Mountain Resort',  # typo in Indy's sheet
     'Hockley Valley': 'Hockley Valley Resort',
     'Hunt Hollow': 'Hunt Hollow Ski Club',

@@ -15,6 +15,8 @@ Resort,"Christmas/New Years
 "Chestnut Mountain Resort, IL",BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,Opening Day-1/3/2027,Yes
 "Christie Mountain, WI",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,No
 "Dartmouth Skiway, NH",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
+"Dry Hill Ski Area, NY",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
+"Frost Fire, ND",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Granby Ranch, CO",BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,,Yes
 "Great Bear Ski Valley, SD",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Great Glen Trails Outdoor Center, NH (Nordic)",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
@@ -23,22 +25,23 @@ Resort,"Christmas/New Years
 "Homestake Lodge, MT (Nordic)",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,BLACKOUT,NO BLACKOUT,,Yes
 "Huff Hills Ski Area, ND",BLACKOUT,NO BLACKOUT,BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Hunt Hollow, NY",BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,"Learn to Turn available Thursdays and Fridays before 3 PM, by reservation only",Yes
-"Jay Peak, VT",BLACKOUT,BLACKOUT,BLACKOUT,NO BLACKOUT,NO BLACKOUT,Jay Peak can only accommodate LTT passholders aged 14 and up.,Yes
+"Jay Peak, VT",BLACKOUT,BLACKOUT,BLACKOUT,Partial (See Additional),Partial (See Additional),Jay Peak can only accommodate LTT passholders aged 14 and up. Additional dates; 02/16/27-02/21/2027,Yes
 "Kelly Canyon Resort, ID",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
-"King Pine, NH",Partial (See Additional),X,X,Partial (See Additional),Partial (See Additional),12/26/26-01/03/2027 and 2/16/27 - 2/20/27,
+"King Pine, NH",Partial (See Additional),X,X,Partial (See Additional),Partial (See Additional),12/26/26-01/03/2027 and 2/16/27 - 2/20/27,Yes
 "Loup Loup, WA",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Magic Mountain, VT",BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Manning Park Resort, BC",BLACKOUT,NO BLACKOUT,BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Maple Ski Ridge, NY",BLACKOUT,BLACKOUT,BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
-"Marquette Mountain, MI",TBD,TBD,TBD,TBD,TBD,,Yes
+"Marquette Mountain, MI",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Massanutten Resort, VA",NO BLACKOUT,BLACKOUT,BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Massif du Sud, QC",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
-"Mt. Abram Ski Area, ME",TBD,TBD,TBD,TBD,TBD,,Yes
+"Mt. Abram Ski Area, ME",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Mt. Holiday, MI",Partial (See Additional),Partial (See Additional),Partial (See Additional),Partial (See Additional),Partial (See Additional),"Only available on Saturdays and Sundays, subject to availability.",Yes
 "Norway Mountain, MI",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
 "Pats Peak, NH",Partial (See Additional),BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,Valid only Opening Day-12/24/2026 (daily) and 3/1/2027-Closing Day (Mon-Thu only),Yes
-"Powder Ridge, CT",TBD,TBD,TBD,TBD,TBD,,TBD
-"Ragged Mountain, NH",Partial (See Additional),Partial (See Additional),Partial (See Additional),Partial (See Additional),Partial (See Additional),12/26/26-01/02/27; 01/16-01/17/27; 2/13-2/15/27,Yes
+"Powder Ridge, CT",NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,NO BLACKOUT,,TBD
+"Powder Ridge, MN",BLACKOUT,NO BLACKOUT,NO BLACKOUT,BLACKOUT,NO BLACKOUT,,Yes
+"Ragged Mountain, NH",Partial (See Additional),Partial (See Additional),BLACKOUT,NO BLACKOUT,NO BLACKOUT,12/26/26-01/02/27; 01/16-01/17/27; 2/13-2/15/27,Yes
 "Shawnee Mountain, PA",BLACKOUT,BLACKOUT,BLACKOUT,Partial (See Additional),Partial (See Additional),All blackouts end after March 1,No
 "Silver Mountain, ID",BLACKOUT,BLACKOUT,BLACKOUT,BLACKOUT,NO BLACKOUT,,Yes
 "Ski Bluewood, WA",NO BLACKOUT,BLACKOUT,BLACKOUT,NO BLACKOUT,NO BLACKOUT,,Yes
