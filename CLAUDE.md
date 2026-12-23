@@ -80,7 +80,7 @@ pipx install poetry && poetry install
 # Run FastAPI backend (serves on localhost:8000)
 cd backend && poetry run uvicorn main:app --reload
 # or via Docker:
-# docker build -t indy-explorer-backend backend/ && docker run -p 8000:8000 indy-explorer-backend
+# docker build -f backend/Dockerfile -t indy-explorer-backend . && docker run -p 8000:8000 indy-explorer-backend
 
 # Run React frontend (serves on localhost:5173)
 cd frontend && npm run dev
