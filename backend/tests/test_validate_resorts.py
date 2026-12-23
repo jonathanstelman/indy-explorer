@@ -202,3 +202,30 @@ def test_run_validation_reads_review_file_and_previous_csv(tmp_path):
         {'category': 'LTT sheet name not matched to any resort', 'item': 'Frost Fire'}
     ]
     assert len(result.change_flags) == 1 and 'Gone Resort' in result.change_flags[0]
+
+
+def test_compare_flags_state_and_country_changes():
+    """Full re-geocode, 2026-12: Google resolved "Madison, NH, USA" to Alabama, moving
+    King Pine's state, which users filter on."""
+    previous = _rows(
+        {'resort_id': 'k', 'name': 'King Pine', 'state': 'New Hampshire', 'country': 'US'},
+        {'resort_id': 'h', 'name': 'Hafjell', 'state': 'Innlandet', 'country': 'Norway'},
+    )
+    current = _rows(
+        {'resort_id': 'k', 'name': 'King Pine', 'state': 'Alabama', 'country': 'US'},
+        {'resort_id': 'h', 'name': 'Hafjell', 'state': 'Innlandet', 'country': 'United States'},
+    )
+    flags = compare_with_previous(previous, current)
+    assert len(flags) == 2
+    assert any('King Pine' in f and 'New Hampshire → Alabama' in f for f in flags)
+    assert any('Hafjell' in f and 'Norway → United States' in f for f in flags)
+
+
+def test_compare_ignores_city_changes_and_newly_filled_state():
+    """City names shift between geocodes (Greater Madawaska → Calabogie); not worth a flag.
+    A state filled in where there was none isn't a move either."""
+    previous = _rows(
+        {'resort_id': 'c', 'name': 'Calabogie', 'city': 'Greater Madawaska', 'state': None},
+    )
+    current = _rows({'resort_id': 'c', 'name': 'Calabogie', 'city': 'Calabogie', 'state': 'ON'})
+    assert compare_with_previous(previous, current) == []
