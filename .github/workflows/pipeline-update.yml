@@ -96,10 +96,22 @@ jobs:
           } >> reports/validation_summary.md
           cat reports/validation_summary.md >> "$GITHUB_STEP_SUMMARY"
 
+      # PRs opened with the default GITHUB_TOKEN don't trigger other workflows, so CI
+      # never ran on automated PRs (#136). A token from the pipeline GitHub App
+      # (Contents + Pull requests: read/write, installed on this repo only) makes the
+      # PR an ordinary event, so CI runs on it.
+      - name: Get pipeline GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.PIPELINE_APP_ID }}
+          private-key: ${{ secrets.PIPELINE_APP_PRIVATE_KEY }}
+
       # No-ops (no PR, no noise) when the pipeline produced no data changes.
       - name: Open or update data PR
         uses: peter-evans/create-pull-request@v6
         with:
+          token: ${{ steps.app-token.outputs.token }}
           add-paths: data/
           commit-message: 'Automated pipeline data update'
           title: "Automated pipeline data update${{ inputs.full == true && ' (full refresh)' || '' }}"
