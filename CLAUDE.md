@@ -40,6 +40,7 @@ The aesthetic direction, dark mode token config, glow effects, and open design q
 - **Cache-first scraping**: HTML pages written with `open(..., 'x')` to prevent overwrites. Delete `cache/*.html` to re-fetch.
 - **Defensive parsing**: `get_numbers()` extracts integers safely, returns `None` on malformed input.
 - **Lazy API client**: `googlemaps.Client` not created at import time — tests monkeypatch `utils.gmaps`.
+- **Review warnings**: a warning that means data was silently dropped (unmatched sheet or reservation name, stale manual override, empty sheet) is tagged with `extra=review(category, item)` from `pipeline/review_log.py`. Prep writes tagged warnings to `reports/pipeline_review.json`, and `backend/validate_resorts.py` lists them, plus suspicious changes vs the pre-run CSV (`--previous`), under "Needs review" in the automated data PR's body. Tag any new warning of that kind; leave expected noise (e.g. Peak Rankings' non-Indy resorts) untagged.
 
 ## Key Decisions
 
