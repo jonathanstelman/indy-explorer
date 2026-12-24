@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-23T22:31:12.717490+00:00",
-  "mode": "incremental",
+  "last_run": "2026-12-24T00:00:45.659625+00:00",
+  "mode": "full",
   "steps_run": [
     "scrape_resorts",
     "scrape_reservations",
