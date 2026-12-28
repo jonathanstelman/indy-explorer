@@ -11,6 +11,8 @@ import requests
 
 from bs4 import BeautifulSoup
 
+from reservations import parse_page_reservations
+
 CACHE_DIRECTORY = 'cache/'
 OUR_RESORTS_URL = 'https://www.indyskipass.com/our-resorts'
 
@@ -252,6 +254,7 @@ def parse_resort_page(html_content: str, resort_id: str, resort_slug: str) -> di
     - snowfall
     - lifts
     - cross-country trails and difficulty coverage (-xc suffixed fields)
+    - reservation status, link and notes (reservation_page_* fields)
     """
     soup = BeautifulSoup(html_content, 'html.parser')
     resort_data = {}
@@ -369,6 +372,9 @@ def parse_resort_page(html_content: str, resort_id: str, resort_slug: str) -> di
             if snowfall_div:
                 snowfall_raw = snowfall_div.find('span', class_='f-w-700 d-block').text.strip()
                 resort_data[f'snowfall_{snow_type}_in'] = int(snowfall_raw.split('in')[0].strip())
+
+    # Reservations
+    resort_data.update(parse_page_reservations(soup))
 
     return resort_data
 

@@ -1,4 +1,5 @@
 import { UNIT_LABELS, convertVertical, convertTrailLength, convertSnowfall, convertAcres } from '@/utils/units'
+import { reservationLabel, reservationNotesText } from '@/utils/reservations'
 import { BoolCell, LinkCell } from '@/components/resortTableCells'
 
 export const nullFmt = p => p.value != null ? p.value : '—'
@@ -60,8 +61,9 @@ export const COLUMN_DEFS = [
   { field: 'is_allied',         headerName: 'Allied',        width: 74,  cellRenderer: BoolCell },
 
   // Reservations
-  { field: 'reservation_status', headerName: 'Reservations',    width: 120 },
+  { field: 'reservation_status', headerName: 'Reservations',    width: 180, valueGetter: p => reservationLabel(p.data?.reservation_status) },
   { field: 'reservation_url',    headerName: 'Reservation URL', width: 150, cellRenderer: LinkCell },
+  { field: 'reservation_notes',  headerName: 'Reservation Notes', width: 240, valueGetter: p => reservationNotesText(p.data?.reservation_notes) },
 
   // Blackout
   { field: 'blackout_count',     headerName: 'Blackout Dates', width: 122, valueFormatter: numFmt },
@@ -112,7 +114,7 @@ export const COL_GROUPS = [
   { label: 'Snow',          fields: ['snowfall_average_in', 'snowfall_high_in'] },
   { label: 'Features',      fields: ['has_alpine', 'has_cross_country', 'has_night_skiing', 'has_terrain_parks', 'is_dog_friendly', 'has_snowshoeing', 'ltt_available', 'is_allied'] },
   { label: 'Blackout',      fields: ['blackout_count', 'ltt_blackout_count'] },
-  { label: 'Reservations',  fields: ['reservation_status', 'reservation_url'] },
+  { label: 'Reservations',  fields: ['reservation_status', 'reservation_url', 'reservation_notes'] },
   { label: 'Peak Rankings', fields: ['pr_total', 'pr_overall_rank', 'pr_regional_rank', 'pr_region', 'pr_snow', 'pr_resiliency', 'pr_size', 'pr_terrain_diversity', 'pr_challenge', 'pr_lifts', 'pr_crowd_flow', 'pr_facilities', 'pr_navigation', 'pr_mountain_aesthetic', 'pr_lodging', 'pr_apres_ski', 'pr_access_road', 'pr_ability_low', 'pr_ability_high', 'pr_nearest_cities', 'pr_pass_affiliation'] },
   { label: 'Links',         fields: ['indy_page', 'website'] },
 ]

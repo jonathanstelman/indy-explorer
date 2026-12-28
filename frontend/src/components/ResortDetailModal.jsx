@@ -7,6 +7,7 @@ import {
 import { Button, Calendar, Divider, Select, Skeleton, Space, Typography } from 'antd'
 import { fetchResort } from '@/api/resorts'
 import { BLACKOUT_SEASON, classifyBlackoutDates, parseNotes } from '@/utils/blackout'
+import { reservationLabel } from '@/utils/reservations'
 import { formatVertical, formatTrailLength, formatAcres, convertSnowfall, UNIT_LABELS } from '@/utils/units'
 import { COLORS, hexToHsl } from '@/theme'
 import ModalShell from '@/components/common/ModalShell'
@@ -252,6 +253,18 @@ function BlackoutNotes({ standardJson, lttJson }) {
   )
 }
 
+// Status always shows, even with no link: "None listed" is still an answer.
+function Reservations({ status, notesJson, url }) {
+  const notes = parseNotes(notesJson)
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 8 }}>
+      <Text strong={status !== 'Not Required'}>{reservationLabel(status)}</Text>
+      {notes.map((note, i) => <Text key={i} style={{ fontSize: 12 }}>{note}</Text>)}
+      {url && <Link href={url} target="_blank" style={{ fontSize: 12 }}>Reservation details ↗</Link>}
+    </div>
+  )
+}
+
 function BlackoutCalendar({ standardJson, lttJson, displayMonth, setMonth }) {
   const classified = classifyBlackoutDates(standardJson, lttJson)
   const hasAny = classified.size > 0
@@ -408,7 +421,6 @@ export default function ResortDetailModal({ resortId, onClose, unit = 'imperial'
           <Space size="middle" wrap>
             <Link href={resort.indy_page} target="_blank">Indy Pass ↗</Link>
             {resort.website && <Link href={resort.website} target="_blank">Website ↗</Link>}
-            {resort.reservation_url && <Link href={resort.reservation_url} target="_blank">Reservations ↗</Link>}
           </Space>
 
           <Divider />
@@ -513,6 +525,16 @@ export default function ResortDetailModal({ resortId, onClose, unit = 'imperial'
               </div>
             </>
           )}
+
+          <Divider />
+
+          {/* Reservations */}
+          <SectionHeader color={COLORS.primary}>Reservations</SectionHeader>
+          <Reservations
+            status={resort.reservation_status}
+            notesJson={resort.reservation_notes}
+            url={resort.reservation_url}
+          />
 
           <Divider />
 

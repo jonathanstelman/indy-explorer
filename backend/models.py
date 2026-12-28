@@ -132,6 +132,8 @@ class ResortSummary(BaseModel):
     longitude: Optional[float] = None
     reservation_status: str
     reservation_url: Optional[str] = None
+    # JSON list string of the resort page's reservation wording
+    reservation_notes: Optional[str] = None
     indy_page: str
     website: Optional[str] = None
     is_allied: Optional[bool] = None
@@ -196,6 +198,8 @@ class Resort(BaseModel):
     website: Optional[str] = None
     reservation_status: str
     reservation_url: Optional[str] = None
+    # JSON list string of the resort page's reservation wording
+    reservation_notes: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     vertical: Optional[float] = None

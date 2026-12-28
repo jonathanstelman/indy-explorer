@@ -166,6 +166,21 @@ def test_reservation_required_false(client):
     assert names == {'Nordic Valley', 'Mid Mountain'}
 
 
+def test_reservation_required_counts_select_dates_as_required():
+    select = FAKE_RESORTS[1].model_copy(
+        update={'reservation_status': 'Select Dates', 'reservation_notes': '["12/26 - 1/3"]'}
+    )
+    with patch('main._resorts', [FAKE_RESORTS[0], select, FAKE_RESORTS[2]]):
+        c = TestClient(app)
+        required = c.get('/resorts?reservation_required=true').json()
+        not_required = c.get('/resorts?reservation_required=false').json()
+    assert {r['name'] for r in required} == {'Alpine Peak', 'Nordic Valley'}
+    assert {r['name'] for r in not_required} == {'Mid Mountain'}
+    assert {r['name']: r['reservation_notes'] for r in required}['Nordic Valley'] == (
+        '["12/26 - 1/3"]'
+    )
+
+
 # --- Numeric range filters ---
 
 
