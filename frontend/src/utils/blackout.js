@@ -23,6 +23,8 @@ export const BLACKOUT_SEASON = {
   label: '26/27',
   // Rendered as: notice + " check " + link + " before you go." (see BlackoutSeasonNotice)
   notice: 'Showing 26/27 blackout dates. Indy is still adding resorts and dates, so',
+  // For the sidebar's Planning section, which also has the reservations filter
+  planningNotice: 'Showing 26/27 blackout dates and reservation requirements. Indy is still adding resorts and dates, so',
   link: {
     text: 'indyskipass.com',
     url: 'https://www.indyskipass.com/blackout-dates-reservations',

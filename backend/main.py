@@ -11,6 +11,9 @@ _PIPELINE_METADATA_PATH = os.path.join(
     os.path.dirname(__file__), '..', 'data', 'pipeline_metadata.json'
 )
 
+# Statuses the reservation_required filter treats as needing a reservation (#176).
+RESERVATION_REQUIRED_STATUSES = {'Required', 'Select Dates'}
+
 _resorts: list[Resort] = []
 _last_pipeline_run: Optional[str] = None
 
@@ -233,9 +236,11 @@ def get_resorts(
 
     if reservation_required is not None:
         if reservation_required:
-            results = [r for r in results if r.reservation_status == 'Required']
+            results = [r for r in results if r.reservation_status in RESERVATION_REQUIRED_STATUSES]
         else:
-            results = [r for r in results if r.reservation_status != 'Required']
+            results = [
+                r for r in results if r.reservation_status not in RESERVATION_REQUIRED_STATUSES
+            ]
 
     # Numeric range filters (resorts with null values are excluded)
     range_filters = [

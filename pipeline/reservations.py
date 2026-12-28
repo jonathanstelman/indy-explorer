@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import logging
 import re
@@ -20,6 +21,8 @@ DEFAULT_CACHE_PATH = "cache/blackout-dates-reservations.html"
 RESERVATION_STATUS_REQUIRED = "Required"
 RESERVATION_STATUS_OPTIONAL = "Optional"
 RESERVATION_STATUS_NOT_REQUIRED = "Not Required"
+# Required on some dates only. Set from resort pages; the central list has no such category.
+RESERVATION_STATUS_SELECT_DATES = "Select Dates"
 
 RESERVATION_NAME_MAP = {
     "Berkshire East": "Berkshire East Mountain Resort",
@@ -33,6 +36,18 @@ RESERVATION_NAME_MAP = {
 
 # The 26/27 reservations page appends a state/province code: "Pats Peak, NH".
 _STATE_SUFFIX = re.compile(r",\s*[A-Z]{2}$")
+
+# Resort pages (#176)
+_HEADING_TAGS = ("h2", "h3", "h4")
+_SELECT_DATES = re.compile(r"\b(select|certain|some|weekends?|holidays?|dates?|days?)\b", re.I)
+_OPTIONAL = re.compile(r"\b(not required|optional|recommended|encouraged|voluntary)\b", re.I)
+_BOILERPLATE = re.compile(r"^(visit|click)\b.*\bbelow to make your reservation[.:]?$", re.I)
+# Prose that sounds like a requirement but has no reservations heading to back it up.
+_UNCLEAR_REQUIREMENT = re.compile(
+    r"\brequir\w*\s+(advanced?\s+)?reservations?\b|\breservations?\s+(is|are|may be)\s+required\b",
+    re.I,
+)
+_EMAIL_PLACEHOLDER = "the address on its Indy Pass page"
 
 logger = logging.getLogger(__name__)
 
@@ -83,6 +98,87 @@ def parse_reservations_page(html_content: str) -> Dict[str, List[Dict[str, Optio
         "required": _parse_link_list(required_list),
         "optional": _parse_link_list(optional_list),
     }
+
+
+def status_from_heading(heading: str) -> Optional[str]:
+    """Reservation status stated by a resort page's "Reservations ..." heading, if any."""
+    if _OPTIONAL.search(heading):
+        return RESERVATION_STATUS_OPTIONAL
+    if "required" in heading.lower():
+        if _SELECT_DATES.search(heading):
+            return RESERVATION_STATUS_SELECT_DATES
+        return RESERVATION_STATUS_REQUIRED
+    return None
+
+
+def _note_lines(paragraph) -> List[str]:
+    """Text of one paragraph, split at <br>, without buttons or obfuscated emails."""
+    node = copy.copy(paragraph)
+    for link in node.find_all("a", class_=re.compile(r"^button")):
+        link.decompose()
+    # Indy's host hides email addresses from non-browsers, leaving "[email protected]".
+    for email in node.find_all(class_="__cf_email__"):
+        email.replace_with(_EMAIL_PLACEHOLDER)
+    # Source line breaks are only whitespace, so mark real ones with a character HTML can't hold.
+    for br in node.find_all("br"):
+        br.replace_with("\0")
+    lines = (" ".join(line.split()) for line in node.get_text().split("\0"))
+    return [line for line in lines if line and not _BOILERPLATE.match(line)]
+
+
+def parse_page_reservations(soup) -> Dict[str, object]:
+    """Reservation details from an individual resort page (#176).
+
+    A status comes only from an explicit "Reservations ..." heading. Prose that sounds like
+    a requirement is returned as `reservation_page_unclear` for a reviewer, not as a status.
+    """
+    result = {
+        "reservation_page_status": None,
+        "reservation_page_url": None,
+        "reservation_page_notes": [],
+        "reservation_page_unclear": None,
+    }
+    heading = soup.find(
+        lambda tag: tag.name in _HEADING_TAGS
+        and re.match(r"reservations?\b", _clean_text(tag.get_text()), re.I)
+    )
+    if heading:
+        heading_text = " ".join(heading.get_text().split())
+        block = []
+        for sibling in heading.find_next_siblings():
+            if sibling.name in _HEADING_TAGS:
+                break
+            block.append(sibling)
+
+        notes = []
+        for node in block:
+            paragraphs = [node] if node.name == "p" else node.find_all(["p", "li"])
+            for paragraph in paragraphs:
+                notes.extend(_note_lines(paragraph))
+
+        status = status_from_heading(heading_text)
+        if status is None:
+            result["reservation_page_unclear"] = ": ".join([heading_text, " ".join(notes)])
+            return result
+
+        links = [a for node in block for a in ([node] if node.name == "a" else node.find_all("a"))]
+        buttons = [
+            a["href"]
+            for a in links
+            if a.get("href", "").startswith("http")
+            and any(c.startswith("button") for c in a.get("class", []))
+        ]
+        result["reservation_page_status"] = status
+        result["reservation_page_url"] = buttons[0] if buttons else None
+        result["reservation_page_notes"] = notes
+        return result
+
+    for paragraph in soup.find_all(["p", "li"]):
+        text = " ".join(paragraph.get_text().split())
+        if _UNCLEAR_REQUIREMENT.search(text):
+            result["reservation_page_unclear"] = text
+            break
+    return result
 
 
 def normalize_reservation_name(name: str) -> str:
@@ -145,18 +241,60 @@ def build_reservation_map(
     return reservation_map
 
 
+def _text(value) -> Optional[str]:
+    """A non-empty string, or None (missing extract fields arrive as NaN)."""
+    return value if isinstance(value, str) and value else None
+
+
+def _combine(name: str, central: Optional[Dict[str, str]], row) -> tuple:
+    """(status, url, notes) for one resort. The central list wins; the page fills gaps."""
+    page_status = _text(row.get("reservation_page_status"))
+    page_url = _text(row.get("reservation_page_url"))
+    page_notes = row.get("reservation_page_notes")
+    page_notes = page_notes if isinstance(page_notes, list) else []
+    unclear = _text(row.get("reservation_page_unclear"))
+
+    if not central:
+        if page_status:
+            return page_status, page_url or "", page_notes
+        if unclear:
+            logger.warning(
+                "%s: unclear reservation wording on its page: %s",
+                name,
+                unclear,
+                extra=review("Unclear reservation wording on resort page", f"{name}: {unclear}"),
+            )
+        return RESERVATION_STATUS_NOT_REQUIRED, "", []
+
+    status = central.get("status") or RESERVATION_STATUS_NOT_REQUIRED
+    url = central.get("url") or ""
+    if page_status and page_status != status:
+        message = f"{name}: Indy's list says {status}, its page says {page_status}"
+        logger.warning(
+            message, extra=review("Reservation status conflict (kept Indy's list)", message)
+        )
+        # The page's notes and link describe a different policy, so leave them out.
+        return status, url, []
+    return status, url or page_url or "", page_notes
+
+
 def merge_reservations_into_resorts(resorts_df, reservation_map: Dict[str, Dict[str, str]]):
-    """Merge reservation info into `resorts_df` (by `name` column)."""
+    """Merge reservation info into `resorts_df` (by `name` column).
 
-    def _map_for_name(name: str):
-        info = reservation_map.get(name)
-        if not info:
-            return RESERVATION_STATUS_NOT_REQUIRED, ""
-        return info.get("status", RESERVATION_STATUS_NOT_REQUIRED), info.get("url", "")
-
-    mapped = resorts_df["name"].apply(_map_for_name)
-    resorts_df["reservation_status"] = mapped.apply(lambda t: t[0])
-    resorts_df["reservation_url"] = mapped.apply(lambda t: t[1])
+    `reservation_map` is Indy's central list. The `reservation_page_*` columns, from each
+    resort's own page, fill in what the list doesn't cover. Adds:
+      - reservation_status, reservation_url
+      - reservation_notes (JSON list string): the resort page's wording
+    """
+    combined = [
+        _combine(row["name"], reservation_map.get(row["name"]), row)
+        for _, row in resorts_df.iterrows()
+    ]
+    resorts_df["reservation_status"] = [status for status, _, _ in combined]
+    resorts_df["reservation_url"] = [url for _, url, _ in combined]
+    resorts_df["reservation_notes"] = [
+        json.dumps(notes, ensure_ascii=False) for _, _, notes in combined
+    ]
 
     missing_in_resorts = sorted(set(reservation_map.keys()) - set(resorts_df["name"]))
     if missing_in_resorts:

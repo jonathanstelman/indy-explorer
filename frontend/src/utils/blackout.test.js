@@ -56,6 +56,12 @@ describe('BLACKOUT_SEASON', () => {
     expect(BLACKOUT_SEASON.notice).toMatch(/still adding/i)
   })
 
+  it('has a Planning version that also covers reservation requirements', () => {
+    expect(BLACKOUT_SEASON.planningNotice).toBe(
+      'Showing 26/27 blackout dates and reservation requirements. Indy is still adding resorts and dates, so',
+    )
+  })
+
   it("links to Indy's blackout dates page", () => {
     expect(BLACKOUT_SEASON.link).toEqual({
       text: 'indyskipass.com',

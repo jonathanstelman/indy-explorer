@@ -26,5 +26,9 @@
     "difficulty_intermediate_xc": null,
     "difficulty_advanced_xc": null,
     "snowfall_average_in": 60,
-    "snowfall_high_in": 80
+    "snowfall_high_in": 80,
+    "reservation_page_status": "Required",
+    "reservation_page_url": "https://catamountski.com/winter/tickets-passes/indy-pass-reservations",
+    "reservation_page_notes": [],
+    "reservation_page_unclear": null
 }

@@ -357,6 +357,7 @@ def _build_resorts_csv(refresh_blackout=False, refresh_ltt=False):
         'website',
         'reservation_status',
         'reservation_url',
+        'reservation_notes',
         'latitude',
         'longitude',
         'vertical',
@@ -476,11 +477,12 @@ def _build_resorts_csv(refresh_blackout=False, refresh_ltt=False):
         with open(reservations_path, 'r', encoding='utf-8') as json_file:
             reservations_raw = json.load(json_file)
         reservation_map = build_reservation_map(reservations_raw)
-        resorts = merge_reservations_into_resorts(resorts, reservation_map)
     else:
-        logger.warning('Reservations data missing at %s. Using defaults.', reservations_path)
-        resorts['reservation_status'] = 'Not Required'
-        resorts['reservation_url'] = ''
+        logger.warning(
+            'Reservations data missing at %s. Using resort pages only.', reservations_path
+        )
+        reservation_map = {}
+    resorts = merge_reservations_into_resorts(resorts, reservation_map)
 
     logger.info('Processing Peak Rankings...')
     peak_rankings_path = 'data/peak_rankings_raw.csv'

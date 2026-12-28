@@ -24,5 +24,9 @@
     "difficulty_intermediate_xc": 10,
     "difficulty_advanced_xc": 30,
     "snowfall_average_in": null,
-    "snowfall_high_in": null
+    "snowfall_high_in": null,
+    "reservation_page_status": null,
+    "reservation_page_url": null,
+    "reservation_page_notes": [],
+    "reservation_page_unclear": null
 }

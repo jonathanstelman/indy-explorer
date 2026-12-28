@@ -26,5 +26,9 @@
     "difficulty_intermediate_xc": null,
     "difficulty_advanced_xc": null,
     "snowfall_average_in": 250,
-    "snowfall_high_in": 400
+    "snowfall_high_in": 400,
+    "reservation_page_status": null,
+    "reservation_page_url": null,
+    "reservation_page_notes": [],
+    "reservation_page_unclear": "Sunlight Mountain has zero blackouts for Indy Base Pass, but does have numerous blackouts for Learn to Turn Passholders and requires advanced reservations. Click below to learn more."
 }

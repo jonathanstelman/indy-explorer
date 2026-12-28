@@ -24,5 +24,11 @@
     "difficulty_intermediate_xc": 50,
     "difficulty_advanced_xc": 25,
     "snowfall_average_in": null,
-    "snowfall_high_in": null
+    "snowfall_high_in": null,
+    "reservation_page_status": "Required",
+    "reservation_page_url": null,
+    "reservation_page_notes": [
+        "Please email the address on its Indy Pass page with the date you are planning to visit, and state what pass level you have."
+    ],
+    "reservation_page_unclear": null
 }
