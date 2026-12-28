@@ -26,5 +26,9 @@
     "difficulty_intermediate_xc": null,
     "difficulty_advanced_xc": null,
     "snowfall_average_in": 69,
-    "snowfall_high_in": 124
+    "snowfall_high_in": 124,
+    "reservation_page_status": "Required",
+    "reservation_page_url": "https://berkshireeast.connectintouch.com/indy-pass?_gl=1*11sq9n2*_ga*MTY1NjIwOTg2Mi4xNzAxMTE2MzE4*_ga_46C14ZF7PF*MTcwMTExNjMxOC4xLjAuMTcwMTExNjMxOC42MC4wLjA.&_ga=2.104584960.1455218009.1701116319-1656209862.1701116318",
+    "reservation_page_notes": [],
+    "reservation_page_unclear": null
 }

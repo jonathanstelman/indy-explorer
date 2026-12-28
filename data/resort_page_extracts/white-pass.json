@@ -26,5 +26,12 @@
     "difficulty_intermediate_xc": null,
     "difficulty_advanced_xc": null,
     "snowfall_average_in": 415,
-    "snowfall_high_in": 658
+    "snowfall_high_in": 658,
+    "reservation_page_status": "Optional",
+    "reservation_page_url": "https://skiwhitepass.com/the-mountain/indypass",
+    "reservation_page_notes": [
+        "Reserve your Indy Pass days in advance and skip the ticket window.",
+        "Advanced Reservations are not \"required\" but highly encouraged as Indy Pass tickets will be included in our overall capacity bucket for the day. If lift tickets are sold out for that date, we will not be able to issue an Indy Pass ticket either."
+    ],
+    "reservation_page_unclear": null
 }

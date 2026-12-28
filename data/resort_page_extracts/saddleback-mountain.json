@@ -26,5 +26,12 @@
     "difficulty_intermediate_xc": null,
     "difficulty_advanced_xc": null,
     "snowfall_average_in": 177,
-    "snowfall_high_in": 225
+    "snowfall_high_in": 225,
+    "reservation_page_status": "Optional",
+    "reservation_page_url": "https://www.saddlebackmaine.com/indy-pass/",
+    "reservation_page_notes": [
+        "Reserve your Indy Pass days in advance and skip the ticket window.",
+        "Skip the line at the ticket window this season by reserving your days in advance. You can reserve any day of the season, but you must do so by 7:00 am on your arrival date."
+    ],
+    "reservation_page_unclear": null
 }
