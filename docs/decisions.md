@@ -498,3 +498,10 @@ Verification: 291 rows / 291 distinct `resort_id`s / 291 distinct `(name, locati
 **Issue:** #176 (same branch)
 **Decision:** The sidebar's Planning section has three equal groups: Reservations, Lift Ticket, Learn to Turn (`FilterGroup` in `BlackoutDateFilters.jsx`). Headings are 14px at the left edge, with controls indented 12px. The season notice moved to the top and has its own wording (`BLACKOUT_SEASON.planningNotice`), because Indy is still compiling reservation requirements as well as blackout dates. Range picker text is 12px so full dates fit beside the indent.
 **Rationale:** The old divider headings were smaller and paler than the labels they grouped. Colored left bars (as in the modal) were tried and dropped: they competed with the section dots. The modal's Reservations header keeps a purple bar to match its other sections.
+
+
+## 2026-12-28 — Weekly pipeline moved off the hour
+**Issue:** #136
+**Decision:** The weekly run moves from Mondays 13:00 to 13:37 UTC. A temporary second cron (Dec 29 and 30, 13:37 UTC) tests that the schedule fires at all.
+**Rationale:** The first scheduled run (2026-12-28 13:00) had not appeared more than eight hours later. The cron was on `main` five days earlier, the workflow and Actions are enabled, the repo isn't a fork, the commit is linked to an active account, and GitHub reported no incident. GitHub's docs say jobs can be delayed or dropped at the start of every hour, which is the likeliest cause but can't be confirmed: dropped runs leave no record. This repo had never had a scheduled run, so the schedule not registering is also possible; the test tells the two apart.
+**Follow-up:** Remove the temporary cron once a run appears (it has no year, so it would repeat). If neither test run appears, contact GitHub Support. Drops can still happen silently; consider a check outside GitHub's scheduler that warns when no run has happened in eight days.
