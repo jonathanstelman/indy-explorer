@@ -529,7 +529,7 @@ export default function ResortDetailModal({ resortId, onClose, unit = 'imperial'
           <Divider />
 
           {/* Reservations */}
-          <SectionHeader color={COLORS.primary}>Reservations</SectionHeader>
+          <SectionHeader color={COLORS.accentPurple}>Reservations</SectionHeader>
           <Reservations
             status={resort.reservation_status}
             notesJson={resort.reservation_notes}
