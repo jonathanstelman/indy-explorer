@@ -1,9 +1,10 @@
 name: Pipeline data update
 
-# Runs weekly (Mondays 13:00 UTC: 8am Eastern in winter), and on manual dispatch. Scheduled runs
+# Runs weekly (Mondays 13:37 UTC: 8:37am Eastern in winter), and on manual dispatch. Scheduled runs
 # are incremental: `inputs.full` is unset on a schedule, so it never re-geocodes.
-# GitHub can start scheduled runs late, and disables schedules after 60 days without
-# repository activity (#136).
+# Not on the hour: GitHub can delay or drop scheduled jobs at the start of every hour, and the
+# first run (2026-12-28 13:00) never appeared. Runs can still start late, and GitHub disables
+# schedules after 60 days without repository activity (#136).
 #
 # Note: cache/ is gitignored, so CI has no HTML cache and incremental mode
 # already re-scrapes every resort page. In CI, "full" additionally re-geocodes
@@ -11,7 +12,10 @@ name: Pipeline data update
 # cadence is roughly quarterly.
 on:
   schedule:
-    - cron: '0 13 * * 1'
+    - cron: '37 13 * * 1'
+    # TEMPORARY: proves the schedule fires without waiting a week. Remove once a run appears
+    # (cron has no year, so this would repeat every December).
+    - cron: '37 13 29,30 12 *'
   workflow_dispatch:
     inputs:
       full:
